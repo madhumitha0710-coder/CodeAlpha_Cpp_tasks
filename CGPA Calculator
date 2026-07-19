@@ -1,0 +1,74 @@
+#include<iostream>
+#include<string>
+using namespace std;
+class student
+{
+    int grade=0,credit=0,n;
+    double cgpa=0;
+    int grades[10][10],credits[10][10],c[10];
+    string courses[10][10];
+    double gpa[10];
+    public:
+    void calculate(int s)
+    {
+    for(int i=0;i<s;i++)
+    {
+      cout<<"enter details for sem:"<<i+1<<endl;
+      cout<<"enter no of courses:";
+      cin>>c[i];
+      for(int j=0;j<c[i];j++)
+      {
+        cout<<"enter course name:";
+        cin>>courses[i][j];
+        cout<<"enter the grade:";
+        cin>>grades[i][j];
+        cout<<"enter the credit:";
+        cin>>credits[i][j];
+        credit=credit+credits[i][j];
+        grade=grade+(grades[i][j]*credits[i][j]);
+      }
+      gpa[i]=grade/credit;
+    }
+    for(int i=0;i<s;i++)
+    {
+        cgpa=cgpa+gpa[i];
+    }
+    cgpa=cgpa/s;
+    }
+    void display(int s)
+    {
+    for(int i=0;i<s;i++)
+    {
+        cout<<"semester"<<i+1<<" course details"<<endl;
+        cout<<"courses names,credits and grades for each course"<<endl;
+        for(int j=0;j<c[i];j++)
+        {
+            cout<<"course name:"<<courses[i][j]<<endl;
+            cout<<"grade:"<<grades[i][j]<<endl;
+            cout<<"credit:"<<credits[i][j]<<endl;
+        }
+        cout<<"gpa for each sem:"<<gpa[i]<<endl;
+    }
+    cout<<"the overall cgpa is:"<<cgpa;
+   }
+};
+int main()
+{
+    int n,s;
+    cout<<"total no of students:";
+    cin>>n;
+    student t[n];
+    for(int i=0;i<n;i++)
+    {
+     cout<<"enter details for student"<<i+1<<endl;
+     cout<<"enter the no of semesters:";
+     cin>>s;
+     t[i].calculate(s);   
+    }
+    for(int i=0;i<n;i++)
+    {
+        cout<<"student"<<i+1<<"marks"<<endl;
+        t[i].display(s);
+    }
+    return 0;
+}
