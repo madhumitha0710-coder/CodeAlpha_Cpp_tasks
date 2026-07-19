@@ -1,0 +1,163 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Transaction
+{
+public:
+    string type;
+    float amount;
+
+    void addTransaction(string t, float a)
+    {
+        type = t;
+        amount = a;
+    }
+
+    void display()
+    {
+        cout << type << " : Rs." << amount << endl;
+    }
+};
+
+class Account
+{
+public:
+    int accountNo;
+    float balance;
+    Transaction t[20];
+    int count = 0;
+
+    void createAccount()
+    {
+        cout << "Enter Account Number: ";
+        cin >> accountNo;
+
+        cout << "Enter Initial Balance: ";
+        cin >> balance;
+    }
+
+    void deposit()
+    {
+        float amt;
+        cout << "Enter Deposit Amount: ";
+        cin >> amt;
+
+        balance += amt;
+        t[count].addTransaction("Deposit", amt);
+        count++;
+
+        cout << "Deposit Successful.\n";
+    }
+
+    void withdraw()
+    {
+        float amt;
+        cout << "Enter Withdraw Amount: ";
+        cin >> amt;
+
+        if (amt <= balance)
+        {
+            balance -= amt;
+            t[count].addTransaction("Withdraw", amt);
+            count++;
+
+            cout << "Withdrawal Successful.\n";
+        }
+        else
+        {
+            cout << "Insufficient Balance.\n";
+        }
+    }
+
+    void transfer(Account &a)
+    {
+        float amt;
+        cout << "Enter Transfer Amount: ";
+        cin >> amt;
+
+        if (amt <= balance)
+        {
+            balance -= amt;
+            a.balance += amt;
+
+            t[count].addTransaction("Transfer", amt);
+            count++;
+
+            a.t[a.count].addTransaction("Received", amt);
+            a.count++;
+
+            cout << "Transfer Successful.\n";
+        }
+        else
+        {
+            cout << "Insufficient Balance.\n";
+        }
+    }
+
+    void displayAccount()
+    {
+        cout << "Account Number : " << accountNo << endl;
+        cout << "Balance : Rs." << balance << endl;
+    }
+
+    void showTransactions()
+    {
+        cout << "\nTransaction History\n";
+        for (int i = 0; i < count; i++)
+        {
+            t[i].display();
+        }
+    }
+};
+
+class Customer
+{
+public:
+    int customerId;
+    string name;
+    Account acc;
+
+    void createCustomer()
+    {
+        cout << "Enter Customer ID: ";
+        cin >> customerId;
+
+        cout << "Enter Customer Name: ";
+        cin >> name;
+
+        acc.createAccount();
+    }
+
+    void displayCustomer()
+    {
+        cout << "\nCustomer ID : " << customerId << endl;
+        cout << "Customer Name : " << name << endl;
+        acc.displayAccount();
+    }
+};
+
+int main()
+{
+    Customer c1, c2;
+
+    cout << "Create Customer 1\n";
+    c1.createCustomer();
+
+    cout << "\nCreate Customer 2\n";
+    c2.createCustomer();
+
+    c1.acc.deposit();
+    c1.acc.withdraw();
+    c1.acc.transfer(c2.acc);
+
+    cout << "\nCustomer 1 Details\n";
+    c1.displayCustomer();
+    c1.acc.showTransactions();
+
+    cout << "\nCustomer 2 Details\n";
+    c2.displayCustomer();
+    c2.acc.showTransactions();
+
+    return 0;
+}
