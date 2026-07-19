@@ -1,0 +1,159 @@
+#include<iostream>
+#include<string>
+#include<fstream>
+using namespace std;
+class loginsystem
+{
+public:
+string name;
+string pw;
+bool userregister()
+{
+    cout<<"\n----Registeration----\n";
+    cout<<"Enter user name:";
+    cin>>name;
+    if(name.length()>=4)
+    {
+        if(!isalpha(name[0]))
+        {
+            cout << "Username must start with a letter!!"<<endl;
+            return false;
+        }
+        else
+        {
+          cout<<"Valid Username !! you can proceed with valid password !!"<<endl;
+          return true;
+        }
+    }
+    else
+    {
+        cout<<"Invalid username !! Username must be atleast 4 charcters"<<endl;
+        return false;
+    }
+    
+    ifstream fin("users.txt");
+        string uname, pass;
+
+        while (fin >> uname >> pass)
+        {
+            if (uname == name)
+            {
+                cout << "Username already exists!\n";
+                fin.close();
+                return false;
+            }
+        }
+        fin.close();
+        
+        return true;
+}
+void validpassword()
+{
+    string pw;
+    int upper=0,digit=0,special=0;
+    cout<<"\nEnter password:";
+    cin>>pw;
+    if(pw.length()>=8)
+    {
+        for(int i=0;i<pw.length();i++)
+        {
+            if(isupper(pw[i]))
+            {
+                upper=upper+1;
+            }
+            if(isdigit(pw[i]))
+            {
+                digit=digit+1;
+            }
+            if(!isalnum(pw[i]))
+            {
+                special=special+1;
+            }
+        }
+        if(upper>=1 && digit>=1 && special>=1)
+        {
+            ofstream fout("users.txt", ios::app);
+            fout <<name << " " << pw << endl;
+            fout.close();
+            cout<<"Valid password !!"<<endl;
+            cout<<"\n *** SUCCESSFULLY REGISTERED *** \n";
+        }
+        else
+        {
+            cout<<"Password must contain at least one uppercase letter, one digit and one special character!!"<<endl;
+        }
+        
+    }
+    else
+    {
+        cout<<"Password must have atleast 8 characters"<<endl;
+    }
+    
+    
+}
+void userlogin()
+    {
+        string username, password;
+        string uname, pass;
+        bool found = false;
+
+        cout << "\n----Login----\n";
+        cout << "Enter Username: ";
+        cin >> username;
+
+        cout << "Enter Password: ";
+        cin >> password;
+
+        ifstream fin("users.txt");
+
+        while(fin >> uname >> pass)
+        {
+            if(username == uname && password == pass)
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        fin.close();
+
+        if(found==1)
+        {
+            cout << "\n*** LOGIN SUCCESSFUL ***\n";
+        }
+        else
+        {
+            cout << "\nInvalid Username or Password!\n";
+        }
+    }
+
+};
+int main()
+{
+    int ch;
+    loginsystem ls;
+    do{
+        cout<<"\n-----Login Registration System-----"<<endl;
+        cout<<"\n 1.Register \n 2.Login \n 3. Exit\n";
+        cout<<"Enter Choice:";
+        cin>>ch;
+        switch(ch)
+        {
+            case 1:
+             if(ls.userregister()==true)
+                {
+                    ls.validpassword();
+                }
+            
+             break;
+            case 2:
+             ls.userlogin();
+             break;
+            case 3:
+             cout<<"\n **** THANK YOU ****";
+             break;
+        }
+        
+    }while(ch!=3);
+    return 0;
+}
